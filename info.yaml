@@ -1,8 +1,8 @@
 # Tiny Tapeout project information
 project:
-  title:        "Four-lane streamed neural network engine"      # Project title
-  author:       ""      # Your name
-  discord:      ""      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
+  title:        "Four-MAC Core Neural Network Inference Engine"      # Project title
+  author:       "Lucas Wendland"      # Your name
+  discord:      "CursedRock17"      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
   description:  "Signed 4-bit dot products with an acknowledged byte interface"      # One line description of what your project does
   language:     "Verilog" # other examples include SystemVerilog, Amaranth, VHDL, etc
   clock_hz:     50000000       # Clock frequency in Hz (or 0 if not applicable)
