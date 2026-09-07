@@ -14,16 +14,18 @@ jobs:
           submodules: recursive
 
       - name: Build GDS
-        uses: TinyTapeout/tt-gds-action@ttihp26b
+        uses: TinyTapeout/tt-gds-action@ttsky26c
         with:
-          pdk: ihp-sg13g2
+          pdk: sky130A
+          librelane-version: "3.0.5"
+          tools-ref: "01d5d2814fa9dd61e9d211e0b235a4a592a9316a"
 
   precheck:
     needs: gds
     runs-on: ubuntu-24.04
     steps:
       - name: Run Tiny Tapeout Precheck
-        uses: TinyTapeout/tt-gds-action/precheck@ttihp26b
+        uses: TinyTapeout/tt-gds-action/precheck@ttsky26c
 
   gl_test:
     needs: gds
@@ -35,7 +37,7 @@ jobs:
           submodules: recursive
 
       - name: GL test
-        uses: TinyTapeout/tt-gds-action/gl_test@ttihp26b
+        uses: TinyTapeout/tt-gds-action/gl_test@ttsky26c
 
   viewer:
     needs: gds
@@ -44,4 +46,4 @@ jobs:
       pages: write # to deploy to Pages
       id-token: write # to verify the deployment originates from an appropriate source
     steps:
-      - uses: TinyTapeout/tt-gds-action/viewer@ttihp26b
+      - uses: TinyTapeout/tt-gds-action/viewer@ttsky26c

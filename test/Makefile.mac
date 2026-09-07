@@ -1,0 +1,14 @@
+# Standalone lane regression, independent of the Tiny Tapeout top-level wrapper.
+# Run from any directory: make -f /path/to/test/Makefile.mac
+MAC_TEST_DIR := $(dir $(abspath $(lastword $(MAKEFILE_LIST))))
+MAC_BUILD_DIR := $(MAC_TEST_DIR)sim_build/mac
+
+.PHONY: all
+all:
+	mkdir -p $(MAC_BUILD_DIR)
+	iverilog -g2012 -Wall -s tb_mac -o $(MAC_BUILD_DIR)/mac20 $(MAC_TEST_DIR)tb_mac.v $(MAC_TEST_DIR)../src/mac.v
+	vvp $(MAC_BUILD_DIR)/mac20
+	iverilog -g2012 -Wall -s tb_mac -Ptb_mac.ACC_WIDTH=17 -o $(MAC_BUILD_DIR)/mac17 $(MAC_TEST_DIR)tb_mac.v $(MAC_TEST_DIR)../src/mac.v
+	vvp $(MAC_BUILD_DIR)/mac17
+	iverilog -g2012 -Wall -s tb_mac -Ptb_mac.ACC_WIDTH=8 -o $(MAC_BUILD_DIR)/mac8 $(MAC_TEST_DIR)tb_mac.v $(MAC_TEST_DIR)../src/mac.v
+	vvp $(MAC_BUILD_DIR)/mac8

@@ -1,8 +1,13 @@
 ![](../../workflows/gds/badge.svg) ![](../../workflows/docs/badge.svg) ![](../../workflows/test/badge.svg) ![](../../workflows/fpga/badge.svg)
 
-# Tiny Tapeout Verilog Project Template
+# Mini neural-network accelerator — Tiny Tapeout SKY 26c
 
-- [Read the documentation for project](docs/info.md)
+- [Project behavior and hardware interface](docs/info.md)
+- [Input protocol and host preprocessing](docs/input_protocol.md)
+- [SKY130 setup and analog-slot integration status](docs/sky130_setup.md)
+- [Run lint, functional-model tests, and RTL block tests](test/README.md) with `make check`.
+- [Four-lane engine interface and timing](docs/engine.md).
+- [Signed ReLU activation contract](docs/activation.md).
 
 ## What is Tiny Tapeout?
 
